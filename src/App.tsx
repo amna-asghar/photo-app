@@ -3,6 +3,7 @@ import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
+import { get } from 'aws-amplify/api';
 import outputs from '../amplify_outputs.json';
 import type { Schema } from '../amplify/data/resource';
 
@@ -42,7 +43,28 @@ function Photos() {
     </section>
   );
 }
+function RestTest() {
+  const [result, setResult] = useState('');
 
+  async function callApi() {
+    try {
+      const { body } = await get({
+        apiName: 'photoRestApi',
+        path: '/photos/count',
+      }).response;
+      setResult(JSON.stringify(await body.json()));
+    } catch (e) {
+      setResult('Error: ' + String(e));
+    }
+  }
+
+  return (
+    <section>
+      <button onClick={callApi}>Call REST API</button>
+      <p>{result}</p>
+    </section>
+  );
+}
 function App() {
   return (
     <Authenticator socialProviders={['google']}>
@@ -51,6 +73,7 @@ function App() {
           <h1>My Photo App</h1>
           <button onClick={signOut}>Sign out</button>
           <Photos />
+                    <RestTest />
         </main>
       )}
     </Authenticator>
