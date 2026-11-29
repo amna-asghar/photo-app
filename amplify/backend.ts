@@ -10,11 +10,13 @@ import {
 import { auth } from './auth/resource';
 import { data } from './data/resource';
 import { restApiFunction } from './rest-api/resource';
+import { storage } from './storage/resource';
 
 const backend = defineBackend({
   auth,
   data,
   restApiFunction,
+  storage,
 });
 
 const apiStack = backend.createStack('rest-api-stack');

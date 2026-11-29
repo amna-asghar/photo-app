@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
 import { fetchAuthSession } from 'aws-amplify/auth';
+import Gallery from './Gallery';
 import { get } from 'aws-amplify/api';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
@@ -93,6 +94,7 @@ function App() {
           <button onClick={signOut}>Sign out</button>
           <Photos />
           <RestTest />
+          <Gallery />
         </main>
       )}
     </Authenticator>
