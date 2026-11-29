@@ -1,4 +1,4 @@
-import { type ClientSchema, a, defineData } from '@aws-amplify/backend';
+import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
 
 const schema = a.schema({
   Photo: a
@@ -6,7 +6,7 @@ const schema = a.schema({
       caption: a.string().required(),
       s3Key: a.string(),
     })
-    .authorization((allow) => [allow.owner(), allow.groups(['Admins'])]),
+    .authorization((allow) => [allow.owner(), allow.groups(["Admins"])]),
 });
 
 export type Schema = ClientSchema<typeof schema>;
@@ -14,6 +14,6 @@ export type Schema = ClientSchema<typeof schema>;
 export const data = defineData({
   schema,
   authorizationModes: {
-    defaultAuthorizationMode: 'userPool',
+    defaultAuthorizationMode: "userPool",
   },
 });
