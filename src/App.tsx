@@ -23,7 +23,7 @@ function Photos() {
 
   async function addPhoto() {
     if (!caption.trim()) return;
-    await client.models.Photo.create({ caption });
+    await client.models.Photo.create({ caption } as never);
     setCaption('');
   }
 
