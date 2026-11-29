@@ -8,6 +8,18 @@ import outputs from '../amplify_outputs.json';
 import type { Schema } from '../amplify/data/resource';
 
 Amplify.configure(outputs);
+const existingConfig = Amplify.getConfig();
+const restApis =
+  (outputs as {
+    custom?: { API?: Record<string, { endpoint: string; region?: string }> };
+  }).custom?.API ?? {};
+Amplify.configure({
+  ...existingConfig,
+  API: {
+    ...existingConfig.API,
+    REST: restApis,
+  },
+});
 const client = generateClient<Schema>();
 
 function Photos() {
