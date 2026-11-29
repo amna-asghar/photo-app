@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Amplify } from 'aws-amplify';
 import { generateClient } from 'aws-amplify/data';
+import { fetchAuthSession } from 'aws-amplify/auth';
 import { get } from 'aws-amplify/api';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
@@ -61,9 +62,14 @@ function RestTest() {
 
   async function callApi() {
     try {
+      const session = await fetchAuthSession();
+      const token = session.tokens?.idToken?.toString();
       const { body } = await get({
         apiName: 'photoRestApi',
         path: '/photos/count',
+        options: {
+          headers: { Authorization: token ?? '' },
+        },
       }).response;
       setResult(JSON.stringify(await body.json()));
     } catch (e) {
@@ -78,7 +84,6 @@ function RestTest() {
     </section>
   );
 }
-
 function App() {
   return (
     <Authenticator socialProviders={['google']}>
